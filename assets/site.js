@@ -1,74 +1,72 @@
-(function(){
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var smooth = reduced ? 'auto' : 'smooth';
+(() => {
+  const byId = id => document.getElementById(id);
+  const menu = byId('menu');
+  const nav = byId('links');
 
-  var header = document.getElementById('siteHeader');
-  var onScroll = function(){ header.classList.toggle('scrolled', scrollY > 12); };
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  var navToggle = document.querySelector('.nav-toggle');
-  var mobileNav = document.getElementById('mobileNav');
-  function setMenu(open){
-    mobileNav.classList.toggle('is-open', open);
-    navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
   }
-  navToggle.addEventListener('click', function(){ setMenu(navToggle.getAttribute('aria-expanded') !== 'true'); });
-  mobileNav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
-  addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
-
-  requestAnimationFrame(function(){ document.querySelector('.hero').classList.add('is-loaded'); });
-
-  var revealEls = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window && !reduced){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-    }, {threshold:.14, rootMargin:'0px 0px -6% 0px'});
-    revealEls.forEach(function(el, i){ el.style.setProperty('--i', i % 6); io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
-  }
-
-  // Screens: iPhone / iPad switch, arrows and counter act on the rail on show.
-  var rails = document.querySelectorAll('[data-rail]');
-  var counter = document.getElementById('railCurrent');
-  var current = function(){ return document.querySelector('[data-rail]:not([hidden])'); };
-  var nearest = function(rail){
-    var left = rail.getBoundingClientRect().left, best = 0, dist = Infinity;
-    Array.prototype.forEach.call(rail.children, function(img, i){
-      var d = Math.abs(img.getBoundingClientRect().left - left); if(d < dist){ dist = d; best = i; }
-    });
-    return best;
-  };
-  rails.forEach(function(rail){
-    rail.addEventListener('scroll', function(){ counter.textContent = String(nearest(rail) + 1).padStart(2, '0'); }, {passive:true});
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) setMenu(false);
   });
-  document.querySelectorAll('[data-step]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var rail = current(), n = rail.children.length;
-      var i = (nearest(rail) + Number(btn.dataset.step) + n) % n;
-      rail.scrollTo({left: rail.children[i].offsetLeft - rail.firstElementChild.offsetLeft, behavior: smooth});
-    });
-  });
-  document.querySelectorAll('[data-device]').forEach(function(btn, _, all){
-    btn.addEventListener('click', function(){
-      all.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
-      rails.forEach(function(r){ r.hidden = r.dataset.rail !== btn.dataset.device; });
-      current().scrollLeft = 0; counter.textContent = '01';
-    });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
+    }
   });
 
-  if(!reduced && matchMedia('(hover:hover) and (pointer:fine)').matches){
-    document.querySelectorAll('[data-tilt]').forEach(function(el){
-      el.addEventListener('pointermove', function(e){
-        var b = el.getBoundingClientRect();
-        var rx = ((e.clientY - b.top) / b.height - .5) * -5, ry = ((e.clientX - b.left) / b.width - .5) * 5;
-        el.style.transform = 'perspective(1000px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+  function bindGroup(attribute, onSelect) {
+    const buttons = document.querySelectorAll('[data-' + attribute + ']');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        onSelect(button);
       });
-      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
-    });
+    }
   }
 
-  var year = document.querySelector('[data-year]');
-  if(year) year.textContent = new Date().getFullYear();
+  const shot = (device, mode) => './assets/shots/' + device + '-' + mode + '.webp';
+  const frame = document.querySelector('.device');
+  const preview = byId('preview');
+  const active = key => document.querySelector('[data-' + key + '][aria-pressed="true"]');
+
+  function showPreview() {
+    const mode = active('mode');
+    const device = active('device');
+    frame.dataset.screen = device.dataset.device;
+    preview.src = shot(device.dataset.device, mode.dataset.mode);
+    preview.alt = mode.textContent.trim() + ' on ' + device.textContent;
+    byId('caption').textContent = mode.dataset.info;
+  }
+  bindGroup('device', showPreview);
+  bindGroup('mode', showPreview);
+
+  const slider = byId('split');
+  const compare = document.querySelector('.compare');
+  slider.addEventListener('input', () => {
+    compare.style.setProperty('--position', slider.value + '%');
+    slider.setAttribute('aria-valuetext', slider.value + '% original');
+  });
+
+  bindGroup('overlay', button => {
+    const zebra = button.dataset.overlay === '3';
+    const filtered = byId('filtered');
+    filtered.src = shot('ipad', button.dataset.overlay);
+    filtered.alt = zebra ? 'Zebra stripes over bright highlights' : 'False colour exposure map';
+    byId('exposure').textContent = zebra
+      ? 'Stripes show where bright areas risk losing detail.'
+      : 'Blue marks deep shadows. Red marks the brightest highlights.';
+  });
+
+  bindGroup('source', button => {
+    const source = button.dataset.source;
+    document.querySelector('.diagram').dataset.input = source;
+    for (const instructions of document.querySelectorAll('.directions > div')) {
+      instructions.hidden = instructions.id !== source;
+    }
+  });
+  byId('year').textContent = new Date().getFullYear();
 })();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CamMonitor: a field monitor for your camera</title>
 <meta name="description" content="CamMonitor turns your iPhone, iPad or Android device into a field monitor for your camera. One USB cable, the live picture, and full control. No account, no ads.">
-<meta name="theme-color" content="#0b0e11">
+<meta name="theme-color" content="#090909">
 <link rel="icon" href="./assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 <link rel="canonical" href="https://neupanegaurav.github.io/Cammonitor-site/">
@@ -16,233 +16,150 @@
 <meta property="og:url" content="https://neupanegaurav.github.io/Cammonitor-site/">
 <meta property="og:image" content="https://neupanegaurav.github.io/Cammonitor-site/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="./assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header" id="siteHeader">
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
   <div class="shell nav">
-    <a class="brand" href="#top"><img src="./assets/icon.png" alt=""><span>CamMonitor</span></a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#features">Features</a><a href="#screens">Screens</a><a href="#connect">Connect</a><a href="#faq">FAQ</a><a href="#support">Support</a>
+    <a class="brand" href="#top"><img src="./assets/icon.png" alt="" width="32" height="32">CamMonitor</a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+    <nav id="links" aria-label="Main">
+      <a href="#screens">Preview</a>
+      <a href="#features">Exposure tools</a>
+      <a href="#connect">Setup</a>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
     </nav>
-    <div class="nav-actions">
-      <a class="btn btn--primary btn--sm" href="#get">Get the app</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
-    </div>
+    <a class="download" href="https://apps.apple.com/app/id6845801098"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg> Get the app</a>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile sections">
-    <a href="#features">Features</a><a href="#screens">Screens</a><a href="#connect">Connect</a>
-    <a href="#faq">FAQ</a><a href="#support">Support</a><a href="#get">Get the app</a>
-  </nav>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="shell hero-grid">
-      <div>
-        <p class="pill reveal"><span class="dot"></span> iPhone &middot; iPad &middot; Android</p>
-        <h1 class="display">
-          <span class="line"><span style="--i:0">PLUG IN.</span></span>
-          <span class="line"><span style="--i:1">SEE IT.</span></span>
-          <span class="line"><span style="--i:2">GET <span class="accent">THE SHOT.</span></span></span>
-        </h1>
-        <p class="lede reveal">CamMonitor turns your phone or tablet into a field monitor for your camera.
-        One USB cable, the live picture, and the tools to get it right.</p>
-        <div class="hero-cta reveal">
-          <a class="btn btn--primary" href="#get">Get CamMonitor</a>
-          <a class="btn btn--ghost" href="#screens">See the screens</a>
+  <section class="hero" aria-labelledby="headline">
+    <h1 id="headline">Your pocket field monitor.</h1>
+    <p class="lead">Connect your camera to iPhone or iPad with one USB cable.</p>
+    <figure id="screens">
+      <div class="stage">
+        <div class="device" data-screen="iphone">
+          <div class="glass"><img src="./assets/shots/iphone-1.webp" id="preview" width="1600" height="736" alt="Live view of horses at sunset on iPhone" fetchpriority="high"></div>
         </div>
-        <ul class="trust reveal">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>No account</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>No ads</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Nothing collected</li>
-        </ul>
       </div>
-      <div class="stage reveal" data-tilt>
-        <div class="bezel tablet"><img src="./assets/shots/hero-ipad.webp" width="1400" height="1050" alt="CamMonitor on iPad: zebra stripes show the bright sky, with a waveform in the corner."></div>
-        <div class="bezel phone"><img src="./assets/shots/hero-iphone.webp" width="1100" height="506" alt="CamMonitor on iPhone: changing the camera's ISO with minus and plus."></div>
-        <span class="stage-label stage-label--top">Live over USB</span>
-        <span class="stage-label stage-label--bottom">Up to 4K on the phone's lenses</span>
+      <div class="controls">
+        <div class="tools" role="group" aria-label="Monitor preview">
+          <button data-mode="1" aria-pressed="true" data-info="Check focus with peaking or zoom in to 1:1.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></svg>
+            Live view
+          </button>
+          <button data-mode="2" aria-pressed="false" data-info="Adjust ISO, aperture, shutter speed and white balance.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+            Controls
+          </button>
+          <button data-mode="3" aria-pressed="false" data-info="Zebra stripes mark bright areas. The waveform shows brightness across the frame.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12l8-8M4 19 19 4m-7 16 9-9"/></svg>
+            Zebras
+          </button>
+          <button data-mode="4" aria-pressed="false" data-info="Red means recording to the camera. Green means recording to your device.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle fill="#ff5148" stroke="none" cx="12" cy="12" r="5"/></svg>
+            Record
+          </button>
+          <button data-mode="5" aria-pressed="false" data-info="See shadows, midtones and highlights as bands of colour.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg>
+            False colour
+          </button>
+        </div>
+        <div class="switch" role="group" aria-label="Preview device">
+          <button data-device="iphone" aria-pressed="true">iPhone</button>
+          <button data-device="ipad" aria-pressed="false">iPad</button>
+        </div>
       </div>
+      <figcaption id="caption" aria-live="polite">Check focus with peaking or zoom in to 1:1.</figcaption>
+    </figure>
+  </section>
+
+  <section class="comparison shell" id="features">
+    <div class="explain">
+      <h2>See the exposure.</h2>
+      <div class="switch" role="group" aria-label="Exposure overlay">
+        <button data-overlay="5" aria-pressed="true">False colour</button>
+        <button data-overlay="3" aria-pressed="false">Zebras</button>
+      </div>
+      <p id="exposure" aria-live="polite">Blue marks deep shadows. Red marks the brightest highlights.</p>
+      <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>Drag to compare</p>
+    </div>
+    <div class="compare">
+      <div class="scene"><img src="./assets/shots/ipad-1.webp" loading="lazy" alt="Horses backlit by the setting sun"></div>
+      <div class="scene overlay"><img id="filtered" src="./assets/shots/ipad-5.webp" loading="lazy" alt="False colour exposure map"></div>
+      <div class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
+      <input id="split" type="range" min="0" max="100" value="47" aria-label="Compare original image with exposure overlay" aria-valuetext="47% original">
     </div>
   </section>
 
-  <section class="band band-slate" id="features">
+  <section class="setup" id="connect">
     <div class="shell">
-      <div class="band-head reveal">
-        <div>
-          <p class="eyebrow">What it does</p>
-          <h2 class="statement display">A MONITOR, A REMOTE AND A RECORDER.</h2>
-        </div>
-        <p class="lede">Everything a field monitor does, on the screen you already carry.</p>
+      <h2>Choose your camera.</h2>
+      <div class="switch" role="group" aria-label="Camera setup">
+        <button data-source="sony" aria-pressed="true">Sony</button>
+        <button data-source="canon" aria-pressed="false">Canon</button>
+        <button data-source="phone" aria-pressed="false">Phone</button>
+        <button data-source="hdmi" aria-pressed="false">HDMI</button>
       </div>
-      <div class="cards">
-        <div class="card card--teal reveal" data-mark="01" data-tilt>
-          <span class="idx">01</span>
-          <h3>Connect</h3>
-          <p>Plug the camera in with a USB cable. No camera with you? Use your device's own lenses.</p>
-          <div class="tags"><span>Sony a6400</span><span>Canon EOS R6 Mark II</span><span>Phone lenses, 4K</span><span>HDMI card (Android)</span></div>
+      <div class="diagram" data-input="sony" aria-hidden="true">
+        <svg class="camera" viewBox="0 0 240 160">
+          <path d="M11 51q0-12 12-12h57l11-21h58l11 21h55q14 0 14 14v84q0 12-12 12H23q-12 0-12-12Z"/>
+          <path d="M11 60h47q10 0 10 11v78M177 39V26h31v13m-178 0v-8h26v8M96 26h48M11 70h57"/>
+          <path class="grip" d="M24 81v55m9-55v55m9-55v55m9-55v55"/>
+          <g fill="var(--paper)">
+            <circle cx="132" cy="94" r="59"/><circle cx="132" cy="94" r="51"/>
+            <circle cx="132" cy="94" r="42"/><circle cx="132" cy="94" r="26"/>
+          </g>
+          <path d="M120 85q4-6 12-6m-8-30h16"/>
+          <circle cx="206" cy="60" r="4" class="light"/>
+        </svg>
+        <div class="cable">
+          <span class="wire">USB</span>
+          <span class="capture">Capture card</span>
         </div>
-        <div class="card card--amber reveal" data-mark="02" data-tilt>
-          <span class="idx">02</span>
-          <h3>Control the camera</h3>
-          <p>Change ISO, aperture, shutter and white balance. Record, take photos and focus from the screen.</p>
-          <div class="tags"><span>ISO</span><span>Shutter</span><span>Aperture</span><span>WB</span><span>REC</span><span>Focus</span></div>
-        </div>
-        <div class="card card--violet reveal" data-mark="03" data-tilt>
-          <span class="idx">03</span>
-          <h3>Check the picture</h3>
-          <p>See focus, exposure and colour at a glance. Put a LUT on log footage, or bring your own.</p>
-          <div class="tags"><span>Peaking</span><span>Zebra</span><span>False colour</span><span>Scopes</span><span>LUTs</span></div>
-        </div>
-        <div class="card card--red reveal" data-mark="04" data-tilt>
-          <span class="idx">04</span>
-          <h3>Record here too</h3>
-          <p>Save the live picture with sound on your device. A red border means the camera records, green means this device does.</p>
-          <div class="tags"><span>Photos / Gallery</span><span>Sound</span><span>Guides</span><span>1:1 zoom</span><span>De-squeeze</span></div>
-        </div>
+        <div class="mini"><div class="glass"><img src="./assets/shots/iphone-1.webp" width="1600" height="736" loading="lazy" alt=""></div></div>
+      </div>
+      <div class="directions" aria-live="polite">
+        <div id="sony"><h3>Tested on Sony a6400</h3><p>Menu › Setup › USB Connection › <strong>PC Remote</strong></p></div>
+        <div id="canon" hidden><h3>Tested on Canon EOS R6 Mark II</h3><p>Set-up › Choose USB connection app › <strong>Photo Import/Remote Control</strong></p></div>
+        <div id="phone" hidden><h3>Built-in lenses · Up to 4K on supported devices</h3><p>Start screen › Settings › <strong>Use phone camera</strong></p></div>
+        <div id="hdmi" hidden><h3>HDMI · Android, newer iPhone and iPad</h3><p>Camera HDMI out › USB capture card › <strong>your device</strong></p></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="screens">
-    <div class="shell">
-      <div class="band-head reveal">
-        <div>
-          <p class="eyebrow">Screens</p>
-          <h2 class="statement display">BUILT FOR THE SHOOT.</h2>
-        </div>
-        <p class="lede">The same layout on every phone and tablet. Hold any button and it tells you what it does.</p>
-      </div>
-      <div class="reveal">
-        <div class="rail-bar">
-          <div class="switch" role="group" aria-label="Device">
-            <button type="button" data-device="iphone" aria-pressed="true">iPhone</button>
-            <button type="button" data-device="ipad" aria-pressed="false">iPad</button>
-          </div>
-          <div class="rail-nav">
-            <button class="rail-arrow" type="button" data-step="-1" aria-label="Previous screenshot">&larr;</button>
-            <span><b id="railCurrent">01</b> / 05</span>
-            <button class="rail-arrow" type="button" data-step="1" aria-label="Next screenshot">&rarr;</button>
-          </div>
-        </div>
-        <div class="rail" data-rail="iphone">
-          <img src="./assets/shots/iphone-1.webp" width="1600" height="736" alt="A field monitor for your camera">
-          <img src="./assets/shots/iphone-2.webp" width="1600" height="736" loading="lazy" alt="Change its settings from the screen">
-          <img src="./assets/shots/iphone-3.webp" width="1600" height="736" loading="lazy" alt="See what is too bright">
-          <img src="./assets/shots/iphone-4.webp" width="1600" height="736" loading="lazy" alt="Record on the camera and here">
-          <img src="./assets/shots/iphone-5.webp" width="1600" height="736" loading="lazy" alt="Check exposure at a glance">
-        </div>
-        <div class="rail" data-rail="ipad" hidden>
-          <img src="./assets/shots/ipad-1.webp" width="1200" height="900" loading="lazy" alt="A field monitor for your camera, on iPad">
-          <img src="./assets/shots/ipad-2.webp" width="1200" height="900" loading="lazy" alt="Change its settings from the screen, on iPad">
-          <img src="./assets/shots/ipad-3.webp" width="1200" height="900" loading="lazy" alt="See what is too bright, on iPad">
-          <img src="./assets/shots/ipad-4.webp" width="1200" height="900" loading="lazy" alt="Record on the camera and here, on iPad">
-          <img src="./assets/shots/ipad-5.webp" width="1200" height="900" loading="lazy" alt="Check exposure at a glance, on iPad">
-        </div>
-      </div>
+  <section class="shell help" id="faq">
+    <div>
+      <h2>Questions?</h2>
+      <div id="support"><a href="https://studios.neupanegaurav.com.np/cammonitor/support">Help centre ↗</a>
+      <a href="mailto:Gauravstudios2020@gmail.com?subject=CamMonitor">Email support ↗</a></div>
+    </div>
+    <div class="questions">
+      <details><summary>Which cameras work?</summary><p>We tested USB control with the Sony a6400 and Canon EOS R6 Mark II. Other models may work. Available controls vary by camera.</p></details>
+      <details><summary>Can I use my phone’s camera?</summary><p>Yes. Open Settings on the start screen and turn on Use phone camera.</p></details>
+      <details><summary>Where are recordings saved?</summary><p>REC saves to the camera card. SCREEN saves video with sound to the CamMonitor album in Photos on iPhone or iPad, or to Movies in Gallery on Android.</p></details>
+      <details><summary>Why is the screen blank?</summary><p>Use a USB data cable and restart the camera. On iPhone or iPad, check Settings › Privacy &amp; Security › Wired Accessories.</p></details>
+      <details><summary>What tools can I use?</summary><p>Check focus with peaking, frame with guides, de-squeeze anamorphic footage or preview log footage with your own LUT. Hold any app button for help.</p></details>
+      <details id="privacy"><summary>Do I need an account or internet?</summary><p>No. Recordings stay on your device. No ads, tracking or uploads. <a href="https://studios.neupanegaurav.com.np/cammonitor/privacy">Privacy policy ↗</a></p></details>
     </div>
   </section>
-
-  <section class="band band-slate" id="connect">
-    <div class="shell">
-      <p class="eyebrow reveal">Set up in a minute</p>
-      <h2 class="statement display reveal">PICK A CAMERA. PLUG IT IN.</h2>
-      <div class="steps">
-        <div class="step reveal"><span class="num">01</span><h3>Sony</h3><p>Menu &rsaquo; Setup &rsaquo; USB Connection &rsaquo; PC Remote.</p><small>Tested: a6400</small></div>
-        <div class="step reveal"><span class="num">02</span><h3>Canon</h3><p>Set-up &rsaquo; Choose USB connection app &rsaquo; Photo Import/Remote Control.</p><small>Tested: EOS R6 Mark II</small></div>
-        <div class="step reveal"><span class="num">03</span><h3>Phone lenses</h3><p>Start screen &rsaquo; gear &rsaquo; Phone camera. Every lens, in 4K where the device can.</p><small>iPhone &middot; iPad &middot; Android</small></div>
-        <div class="step reveal"><span class="num">04</span><h3>HDMI camera</h3><p>Any camera with HDMI out, through a USB capture card, with its sound.</p><small>Android</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="privacy">
-    <div class="shell">
-      <p class="eyebrow reveal">Private</p>
-      <h2 class="statement display reveal">YOUR PICTURES STAY ON YOUR DEVICE.</h2>
-      <div class="privacy-grid">
-        <p class="lede reveal" style="margin-top:0">CamMonitor talks to your camera over the cable and saves only to your own device.
-        <a class="link" href="https://studios.neupanegaurav.com.np/cammonitor/privacy">Privacy policy&nbsp;&rarr;</a></p>
-        <div class="facts reveal">
-          <div class="fact"><strong>No account</strong><span>Nothing to sign up for.</span></div>
-          <div class="fact"><strong>No ads</strong><span>Nothing in the way of the picture.</span></div>
-          <div class="fact"><strong>No analytics</strong><span>Nothing is collected or tracked.</span></div>
-          <div class="fact"><strong>No uploads</strong><span>Photos and videos stay with you.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-slate" id="faq">
-    <div class="shell">
-      <p class="eyebrow reveal">Questions</p>
-      <h2 class="statement display reveal">ASKED FIRST.</h2>
-      <div class="qa-grid reveal">
-        <details class="qa"><summary>Which cameras work?</summary><div class="qa-body">Tested over USB with the Sony a6400 and the Canon EOS R6 Mark II. Other models may work; what you can control depends on the camera.</div></details>
-        <details class="qa"><summary>Can I use it without a camera?</summary><div class="qa-body">Yes. On the start screen, tap the gear and choose Phone camera. Your device's own lenses become the picture.</div></details>
-        <details class="qa"><summary>Where are my recordings?</summary><div class="qa-body">SCREEN saves to this device: Photos, album CamMonitor, on iPhone and iPad; Gallery, Movies, on Android. REC records on the camera's own card.</div></details>
-        <details class="qa"><summary>No picture?</summary><div class="qa-body">Try another cable first: many USB cables only charge. Turn the camera off and on. On iPhone or iPad, allow accessories in Settings, Privacy &amp; Security, Wired Accessories.</div></details>
-        <details class="qa"><summary>Do I need an account or internet?</summary><div class="qa-body">No. There is no account and no ads, and nothing is collected.</div></details>
-        <details class="qa"><summary>What does this button do?</summary><div class="qa-body">Hold any button in the app and it tells you, in plain words.</div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="support">
-    <div class="shell">
-      <p class="eyebrow reveal">Support</p>
-      <h2 class="statement display reveal">STUCK? ASK US.</h2>
-      <p class="lede reveal">Write with your camera model and what the app says. You'll hear back from the person who makes it.</p>
-      <div class="support-cta reveal">
-        <a class="btn btn--primary" href="mailto:Gauravstudios2020@gmail.com?subject=CamMonitor">Email support</a>
-        <a class="btn btn--ghost" href="https://studios.neupanegaurav.com.np/cammonitor/support">Help page</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-slate" id="get">
-    <div class="shell closing">
-      <p class="eyebrow reveal">Get it</p>
-      <h2 class="statement display reveal">GET CAMMONITOR.</h2>
-      <p class="lede reveal">On the App Store now. Coming soon to Google Play.</p>
-      <div class="closing-actions reveal">
-        <a class="btn btn--primary" href="https://apps.apple.com/app/id6845801098"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>App Store</a>
-        <span class="btn btn--soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .3.2.5.4.6L14 12 4.4 2.2c-.2.1-.4.3-.4.6zm11 10.2 2.7 2.7-11.6 6.6L15 13zm3.8-3.3L21 11c.7.4.7 1.5 0 1.9l-2.3 1.3-2.9-2.2 3-2.3zM6.1 1.7l11.6 6.6L15 11 6.1 1.7z"/></svg>Google Play <small>soon</small></span>
-      </div>
-      <p class="closing-note reveal">IPHONE &middot; IPAD &middot; ANDROID</p>
-    </div>
+  <section id="get">
+    <img src="./assets/icon.png" alt="" width="80" height="80">
+    <h2>CamMonitor</h2>
+    <a class="download" href="https://apps.apple.com/app/id6845801098"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg> Download on the App Store</a>
+    <p>Google Play coming soon</p>
   </section>
 </main>
-
-<footer class="site-footer">
-  <div class="shell">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="#top"><img src="./assets/icon.png" alt=""><span>CamMonitor</span></a>
-        <p>A field monitor for your camera, by Gaurav Studios.</p>
-      </div>
-      <div class="footer-col"><h4>App</h4><ul>
-        <li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li><li><a href="#connect">Connect</a></li>
-      </ul></div>
-      <div class="footer-col"><h4>Help</h4><ul>
-        <li><a href="https://studios.neupanegaurav.com.np/cammonitor/support">Help page</a></li>
-        <li><a href="https://studios.neupanegaurav.com.np/cammonitor/privacy">Privacy policy</a></li>
-        <li><a href="mailto:Gauravstudios2020@gmail.com?subject=CamMonitor">Email support</a></li>
-      </ul></div>
-      <div class="footer-col"><h4>Studio</h4><ul>
-        <li><a href="https://studios.neupanegaurav.com.np">Gaurav Studios</a></li>
-      </ul></div>
-    </div>
-    <div class="footer-base">
-      <span>&copy; <span data-year>2026</span> Gaurav Studios</span>
-      <span>Sony and Canon are trademarks of their owners; CamMonitor is not made or approved by them.</span>
-      <span>No cookies. No trackers.</span>
-    </div>
-  </div>
+<footer class="shell">
+  <a href="https://studios.neupanegaurav.com.np">© <span id="year">2026</span> Gaurav Studios</a>
+  <a href="https://studios.neupanegaurav.com.np/cammonitor/privacy">Privacy</a>
+  <a href="#support">Support</a>
+  <small>Sony and Canon are trademarks of their owners. CamMonitor is independent of both companies.</small>
 </footer>
 <script src="./assets/site.js" defer></script>
 </body>
