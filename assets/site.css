@@ -158,10 +158,19 @@ details[open] summary::after { transform: rotate(225deg) }
 details p { color: var(--muted); max-width: 60ch; padding-bottom: 22px; font-size: 17px }
 #get { background: var(--night); padding: 80px 20px; color: white; text-align: center }
 #get img { border: 1px solid #383838 }
-#get h2 { margin: 15px 0 26px }
-#get .download { margin: auto; padding: 13px 24px; font-size: 17px }
-#get svg { width: 22px; height: 22px }
-#get p { color: #acacb1; margin-top: 16px; font-size: 15px }
+#get h2 { margin: 15px 0 6px }
+#get .free { color: #acacb1; font-size: 17px }
+.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 16px; margin: 36px auto 0 }
+.store { display: flex; flex-direction: column; align-items: center; background: #161618; border: 1px solid #2c2c2e; border-radius: 22px; padding: 30px 24px }
+.store > svg { width: 34px; height: 34px; color: white }
+.store h3 { margin-top: 12px; font-size: 21px; font-weight: 600 }
+.store p { color: #8e8e93; font-size: 14px; margin-top: 4px }
+#get .download { margin-top: 22px; padding: 12px 22px; font-size: 16px }
+.store ol { margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid #2c2c2e; width: 100%; list-style: none; counter-reset: s; text-align: left; font-size: 14px; color: #d1d1d6 }
+.store li { counter-increment: s; display: flex; gap: 10px; align-items: center; margin-top: 10px }
+.store li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: #2c2c2e; display: grid; place-items: center; font-size: 12px; color: white }
+#get .soon { color: #8e8e93; margin-top: 28px; font-size: 14px }
+@media(max-width: 720px) { .stores { grid-template-columns: minmax(0, 400px) } }
 footer { padding-block: 30px; display: flex; flex-wrap: wrap; gap: 14px 22px; color: var(--muted); font-size: 13px }
 footer a:first-child { margin-right: auto }
 footer small { width: 100%; font-size: 12px }
@@ -215,5 +224,3 @@ footer small { width: 100%; font-size: 12px }
   .setup .switch button { padding-inline: 8px; font-size: 14px }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-#get .download + .download { margin-top: 12px; background: #1d1d1f; border: 1px solid #383838 }
-#get .download + .download:hover { background: #2a2a2d }
