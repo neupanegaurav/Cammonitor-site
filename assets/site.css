@@ -215,3 +215,5 @@ footer small { width: 100%; font-size: 12px }
   .setup .switch button { padding-inline: 8px; font-size: 14px }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+#get .download + .download { margin-top: 12px; background: #1d1d1f; border: 1px solid #383838 }
+#get .download + .download:hover { background: #2a2a2d }
